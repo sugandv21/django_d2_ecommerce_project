@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Product List{% endblock %}
+
+{% block content %}
+<h2>All Products</h2>
+<ul>
+    {% for product in products %}
+        <li>
+            <strong>{{ product.name }}</strong> - ${{ product.price }}
+            {% if product.in_stock %}
+                <span style="color:green;">In Stock</span>
+            {% else %}
+                <span style="color:red;">Out of Stock</span>
+            {% endif %}
+            <br>
+            <small>{{ product.description }}</small>
+        </li>
+    {% empty %}
+        <li>No products available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Home - E-Commerce{% endblock %}
+
+{% block content %}
+<h2>Welcome to Our Shop</h2>
+<p>Browse categories and products available in our store.</p>
+<ul>
+    {% for category in categories %}
+        <li>{{ category.name }}</li>
+    {% empty %}
+        <li>No categories yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
